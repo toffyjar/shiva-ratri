@@ -154,7 +154,7 @@ class Hora
             'interval' => $intervalHora,
             'left' => fmod($intervalStart, $intervalHora) * 100 / $intervalHora,
             'type' => self::TYPE_KALA,
-            'end' => $DateTime->modify("+{$intervalEnd} seconds")->format(Time::FORMAT_DATETIME),
+            'end' => (clone $DateTime)->modify("+{$intervalEnd} seconds")->format(Time::FORMAT_DATETIME),
         ];
         
         return $hora;
